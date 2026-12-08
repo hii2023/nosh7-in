@@ -400,7 +400,7 @@
     .nav-mobile a:hover { background: var(--cream-dark); }
     .nav-mobile .mob-cta { background: var(--green-deep); color: var(--cream) !important; justify-content: center; margin-top: 0.5rem; }
     .mob-group { display: flex; flex-direction: column; }
-    .mob-group-header { display: flex; align-items: center; justify-content: space-between; padding: 0.75rem 1rem; border-radius: var(--radius-md); color: var(--green-deep); font-weight: 700; font-size: 0.95rem; cursor: pointer; transition: background .2s; user-select: none; }
+    .mob-group-header { width: 100%; background: none; border: 0; font-family: inherit; line-height: inherit; letter-spacing: inherit; text-align: start; display: flex; align-items: center; justify-content: space-between; padding: 0.75rem 1rem; border-radius: var(--radius-md); color: var(--green-deep); font-weight: 700; font-size: 0.95rem; cursor: pointer; transition: background .2s; user-select: none; }
     .mob-group-header:hover { background: var(--cream-dark); }
     .mob-group-header .mob-chevron { transition: transform 0.25s; flex-shrink: 0; }
     .mob-group.open .mob-chevron { transform: rotate(180deg); }
@@ -948,13 +948,13 @@
 
   <!-- Plans group -->
   <div class="mob-group" id="mobPlans">
-    <div class="mob-group-header" onclick="toggleMobGroup('mobPlans')">
+    <button type="button" class="mob-group-header" aria-expanded="false" onclick="toggleMobGroup('mobPlans');this.setAttribute('aria-expanded',document.getElementById('mobPlans').classList.contains('open'))">
       <span style="display:flex;align-items:center;gap:0.6rem;">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
         Plans &amp; Pricing
       </span>
       <svg class="mob-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
-    </div>
+    </button>
     <div class="mob-group-body">
       <div class="mob-section-label">Choose a plan</div>
       <a href="/subscription.html" class="mob-sub">
@@ -978,13 +978,13 @@
 
   <!-- Health Goals group -->
   <div class="mob-group" id="mobHealth">
-    <div class="mob-group-header" onclick="toggleMobGroup('mobHealth')">
+    <button type="button" class="mob-group-header" aria-expanded="false" onclick="toggleMobGroup('mobHealth');this.setAttribute('aria-expanded',document.getElementById('mobHealth').classList.contains('open'))">
       <span style="display:flex;align-items:center;gap:0.6rem;">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
         Health Goals
       </span>
       <svg class="mob-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
-    </div>
+    </button>
     <div class="mob-group-body">
       <div class="mob-section-label">Condition-specific plans</div>
       <a href="https://app.nosh7.com/start.html?track=weight-loss" class="mob-sub" target="_blank" rel="noopener">
@@ -1228,7 +1228,7 @@
 </section>
 
 <!-- ── TRIAL MODAL ── -->
-<div id="trialModal" class="trial-overlay" onclick="if(event.target===this)this.classList.remove('open')" role="dialog" aria-modal="true" aria-labelledby="tm-title">
+<div id="trialModal" class="trial-overlay" role="dialog" aria-modal="true" aria-labelledby="tm-title">
   <div class="trial-modal">
     <button class="trial-modal-close" onclick="document.getElementById('trialModal').classList.remove('open')" aria-label="Close">✕</button>
     <span style="display:inline-flex;align-items:center;gap:.35rem;font-family:'DM Sans',sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--green-mid);background:#e8f5ee;border:1px solid #b7e4c7;padding:.22rem .75rem;border-radius:100px;margin-bottom:.8rem;">🌱 First Step</span>
@@ -2046,7 +2046,7 @@
   <div class="julie-quick" id="julie-quick"></div>
 
   <div class="julie-input-row">
-    <input id="julie-input" type="text" placeholder="Ask me anything…" autocomplete="off" />
+    <input id="julie-input" type="text" placeholder="Ask me anything…" aria-label="Message Julie, the NOSH7 chat assistant" autocomplete="off" />
     <button id="julie-send" aria-label="Send">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
     </button>
@@ -2091,5 +2091,10 @@
   Powered by <a href="https://www.axiotrix.com/digital-solutions#website-creation" target="_blank" rel="noopener" style="color:#fff;font-weight:600;text-decoration:none;">Axiotrix</a>
 </div>
 <!-- axiotrix:credit END -->
+<script>
+(function(){var m=document.getElementById('trialModal');if(!m)return;
+m.addEventListener('click',function(e){if(e.target===m)m.classList.remove('open');});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')m.classList.remove('open');});})();
+</script>
 </body>
 </html>
