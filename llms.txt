@@ -1,6 +1,6 @@
 # NOSH7
 
-> NOSH7 is a pure vegetarian healthy meal delivery service (cloud kitchen) in Ahmedabad, Gujarat, India. Macro-balanced salad bowls are made fresh every morning and delivered the same day across 16+ Ahmedabad neighbourhoods. Subscriptions start at Rs 200 per day.
+> NOSH7 is a pure vegetarian healthy meal delivery service (cloud kitchen) in Ahmedabad, Gujarat, India. Macro-balanced salad bowls are made fresh every morning and delivered the same day across 38 Ahmedabad neighbourhoods. Subscriptions start at Rs 200 per day.
 
 Key facts:
 
@@ -38,4 +38,43 @@ Key facts:
 
 ## Delivery neighbourhoods
 
-Satellite, Prahlad Nagar, Bodakdev, Vastrapur, Navrangpura, Thaltej, Bopal, Sola, Vejalpur, Paldi, Sarkhej, Ashram Road, Juhapura, Sabarmati, Makarba, Mithakhali, Pachvati and University Area. Area pages follow the pattern https://nosh7.in/[area]-ahmedabad.html
+One page per area, busiest first:
+
+- [Prahlad Nagar](https://nosh7.in/prahlad-nagar-ahmedabad.html)
+- [Ambli & Iscon](https://nosh7.in/ambli-ahmedabad.html)
+- [Bodakdev](https://nosh7.in/bodakdev-ahmedabad.html)
+- [Satellite](https://nosh7.in/satellite-ahmedabad.html)
+- [Ambawadi](https://nosh7.in/ambawadi-ahmedabad.html)
+- [Navrangpura](https://nosh7.in/navrangpura-ahmedabad.html)
+- [Vastrapur](https://nosh7.in/vastrapur-ahmedabad.html)
+- [Shela](https://nosh7.in/shela-ahmedabad.html)
+- [Thaltej](https://nosh7.in/thaltej-ahmedabad.html)
+- [Sarkhej](https://nosh7.in/sarkhej-ahmedabad.html)
+- [Makarba](https://nosh7.in/makarba-ahmedabad.html)
+- [Ghuma](https://nosh7.in/ghuma-ahmedabad.html)
+- [Gurukul](https://nosh7.in/gurukul-ahmedabad.html)
+- [Jodhpur](https://nosh7.in/jodhpur-ahmedabad.html)
+- [University Area](https://nosh7.in/university-area-ahmedabad.html)
+- [Shilaj](https://nosh7.in/shilaj-ahmedabad.html)
+- [Memnagar](https://nosh7.in/memnagar-ahmedabad.html)
+- [Science City](https://nosh7.in/science-city-ahmedabad.html)
+- [Paldi](https://nosh7.in/paldi-ahmedabad.html)
+- [Ellisbridge](https://nosh7.in/ellisbridge-ahmedabad.html)
+- [Bopal](https://nosh7.in/bopal-ahmedabad.html)
+- [Ghatlodia](https://nosh7.in/ghatlodia-ahmedabad.html)
+- [Ashram Road & Paldi](https://nosh7.in/ashram-road-ahmedabad.html)
+- [Naranpura](https://nosh7.in/naranpura-ahmedabad.html)
+- [Panchvati & Gulbai Tekra](https://nosh7.in/pachvati-ahmedabad.html)
+- [Gota](https://nosh7.in/gota-ahmedabad.html)
+- [South Bopal](https://nosh7.in/south-bopal-ahmedabad.html)
+- [Chanakyapuri](https://nosh7.in/chanakyapuri-ahmedabad.html)
+- [Sola](https://nosh7.in/sola-ahmedabad.html)
+- [Usmanpura](https://nosh7.in/usmanpura-ahmedabad.html)
+- [Vejalpur](https://nosh7.in/vejalpur-ahmedabad.html)
+- [Vasna](https://nosh7.in/vasna-ahmedabad.html)
+- [Sabarmati](https://nosh7.in/sabarmati-ahmedabad.html)
+- [Anand Nagar](https://nosh7.in/anand-nagar-ahmedabad.html)
+- [Juhapura](https://nosh7.in/juhapura-ahmedabad.html)
+- [Mithakhali](https://nosh7.in/mithakhali-ahmedabad.html)
+- [SG Highway](https://nosh7.in/sg-highway-ahmedabad.html)
+- [Sindhu Bhavan Road](https://nosh7.in/sindhu-bhavan-road-ahmedabad.html)
