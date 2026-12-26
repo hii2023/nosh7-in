@@ -1,0 +1,55 @@
+name: Switch menu to January 2027
+
+# One time. 00:05 IST on 1 January, then retries (GitHub can start scheduled jobs late or skip one). Safe to run again.
+on:
+  schedule:
+    - cron: '35 18,19,21,23 31 12 *'
+    - cron: '35 1,3,5 1 1 *'
+  workflow_dispatch:
+    inputs:
+      rehearse:
+        description: Rehearsal, pushes to a throwaway branch and leaves the site on December
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: menu-january
+
+jobs:
+  switch:
+    runs-on: ubuntu-latest
+    env:
+      REHEARSE: ${{ github.event_name == 'workflow_dispatch' && inputs.rehearse }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Rewrite pages
+        run: |
+          if [ "$REHEARSE" = true ]; then export FORCE=1; fi
+          python3 .github/scripts/switch_menu_january.py
+      - name: Commit, publish, tell search engines
+        run: |
+          if git diff --quiet; then echo "Nothing to change"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -qam "Menu: January 2027"
+          git show --stat HEAD
+          if [ "$REHEARSE" = true ]; then
+            git push origin HEAD:refs/heads/menu-january-rehearsal
+            git push origin --delete menu-january-rehearsal
+          else
+            git push origin HEAD:main
+          fi
+          # a push made with the workflow token does not start a Pages build, so ask for one
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
+          if [ "$REHEARSE" != true ]; then
+            sleep 90
+            curl -sS -m 20 -X POST https://api.indexnow.org/indexnow -H 'Content-Type: application/json' \
+              -d '{"host":"nosh7.in","key":"9d861722dd3c9d64dd74b588ba61d096","urlList":["https://nosh7.in/","https://nosh7.in/menu/","https://nosh7.in/subscription.html"]}' || true
+          fi
